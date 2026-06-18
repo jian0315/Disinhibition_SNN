@@ -1,0 +1,55 @@
+{
+  "experiment_name": "multimodal_snn_disinhibition",
+  
+  "data": {
+    "dataset": "mnist",
+    "visual_size": 784,
+    "audio_size": 128,
+    "num_classes": 10,
+    "batch_size": 128,
+    "num_workers": 4,
+    "noise_level": 0.1
+  },
+  
+  "model": {
+    "visual_hidden_dims": [256, 128],
+    "audio_hidden_dims": [256, 128],
+    "feature_dim": 64,
+    "fusion_method": "concat",
+    "connection_strength": 0.3,
+    "num_timesteps": 20
+  },
+  
+  "lif_neuron": {
+    "tau_mem": 20.0,
+    "tau_syn": 10.0,
+    "v_thresh": 1.0,
+    "v_reset": 0.0,
+    "v_rest": 0.0,
+    "refractory_period": 2
+  },
+  
+  "training": {
+    "epochs": 50,
+    "lr": 0.001,
+    "weight_decay": 1e-5,
+    "optimizer": "adam",
+    "scheduler": "cosine",
+    "clip_grad_norm": 1.0
+  },
+  
+  "cross_modal": {
+    "types": ["none", "excitatory", "disinhibitory", "both"],
+    "baseline_inhibition": 0.2
+  },
+  
+  "logging": {
+    "log_interval": 10,
+    "save_interval": 5,
+    "tensorboard": true,
+    "save_dir": "./results"
+  },
+  
+  "seed": 42
+}
+

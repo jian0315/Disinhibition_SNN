@@ -1,0 +1,55 @@
+{
+  "experiment_name": "quick_test",
+  
+  "data": {
+    "dataset": "random",
+    "visual_size": 784,
+    "audio_size": 128,
+    "num_classes": 10,
+    "batch_size": 32,
+    "num_workers": 2,
+    "noise_level": 0.1
+  },
+  
+  "model": {
+    "visual_hidden_dims": [128, 64],
+    "audio_hidden_dims": [128, 64],
+    "feature_dim": 32,
+    "fusion_method": "concat",
+    "connection_strength": 0.3,
+    "num_timesteps": 10
+  },
+  
+  "lif_neuron": {
+    "tau_mem": 20.0,
+    "tau_syn": 10.0,
+    "v_thresh": 1.0,
+    "v_reset": 0.0,
+    "v_rest": 0.0,
+    "refractory_period": 2
+  },
+  
+  "training": {
+    "epochs": 5,
+    "lr": 0.001,
+    "weight_decay": 1e-5,
+    "optimizer": "adam",
+    "scheduler": "cosine",
+    "clip_grad_norm": 1.0
+  },
+  
+  "cross_modal": {
+    "types": ["none", "excitatory"],
+    "baseline_inhibition": 0.2
+  },
+  
+  "logging": {
+    "log_interval": 5,
+    "save_interval": 2,
+    "tensorboard": false,
+    "save_dir": "./results/quick_test"
+  },
+  
+  "seed": 42
+}
+

@@ -1,0 +1,3 @@
+1st seed : 42
+2nd seed : 429
+3rd seed : 4299

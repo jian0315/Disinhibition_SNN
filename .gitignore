@@ -1,0 +1,18 @@
+# Data & cache
+data/
+__pycache__/
+*.pyc
+*.pyo
+
+# Experiment outputs
+results/
+log/
+
+# Python env
+snn/
+*.egg-info/
+.eggs/
+
+# Misc
+*.sh
+.DS_Store
